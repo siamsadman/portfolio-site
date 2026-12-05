@@ -98,8 +98,8 @@ Experience on purpose in the redesign. Do not reorder without being asked.
 - **Hero**: kicker, headline "Enterprise reporting that people trust.", client line,
   one "View projects" button, certification chips, portrait, pipeline animation. The
   availability line is NOT in the hero (see below).
-- **Projects**: filter chips (All / BI / Fabric / DE via `category`), four cards visible,
-  then a "See all 7 projects" button. Cards are data-driven.
+- **Projects**: filter chips (All / BI / Fabric / DE / Tableau via `category`), four cards
+  visible, then a "See all 8 projects" button. Cards are data-driven.
 - **Experience**: data-driven from `content/experience.ts`.
 - Navigation is a scroll-to-section menu on one page; each project opens its own detail
   page at `/projects/<slug>`.
@@ -114,18 +114,20 @@ drop images in `public/projects/<slug>/`, add one entry to `content/projects.ts`
 slug to `projectOrder`, commit, push.
 
 `projectOrder` controls BOTH the homepage card order and the prev/next links on detail
-pages. Current order (by strength, Fabric and engineering first, the Olist trio kept
-together as parts 1 to 3):
+pages. Current order (by strength, Fabric and engineering first, then Tableau, the Olist trio
+kept together as parts 1 to 3):
 
 1. `bts-fabric-pipeline` — BTS Airline On-Time Performance (Fabric lakehouse)
 2. `opensky-fabric-rti` — Live Aircraft Data (Fabric Real-Time Intelligence)
 3. `grid-shift` — Grid Shift (Fabric App). Slug differs from the repo `ember-fabric-app`.
 4. `olist-dbt-databricks` — Olist Pipeline (dbt on Databricks)
-5. `olist-sales` — Sales & Revenue Performance (Power BI, Olist part 1 of 3)
-6. `olist-logistics` — Logistics & Delivery Performance (part 2 of 3)
-7. `olist-customer-satisfaction` — Customer Experience & Satisfaction (part 3 of 3)
+5. `f1-tableau-dashboard` — Formula 1 Season & Race (Tableau Public; the first Tableau
+   project, own `tableau` category and filter chip)
+6. `olist-sales` — Sales & Revenue Performance (Power BI, Olist part 1 of 3)
+7. `olist-logistics` — Logistics & Delivery Performance (part 2 of 3)
+8. `olist-customer-satisfaction` — Customer Experience & Satisfaction (part 3 of 3)
 
-All seven pages use the **shared project template**. Project fields: card fields (`kind`,
+All eight pages use the **shared project template**. Project fields: card fields (`kind`,
 `cardTitle`, `cardText`, `outcome`, `cardTags`, `category`, card image 1280×720 which is
 also the social-share image) and page fields (`eyebrow`, `numbers`, `archHeading`,
 `layers`, `archNote`, `diagrams`, `findingsHeading` / `findingsNote` / `findings`,
@@ -148,6 +150,7 @@ shape on every card (scale figure · result):
 | OpenSky | 54,587 events · 46,004 unique after cleaning |
 | Grid Shift | 285,700 rows · 22 DAX measures |
 | dbt | 25 models · 57 tests passing |
+| F1 (Tableau) | 70 races · 9 checks matched the source |
 | Sales | 98K orders · 7 data problems fixed |
 | Logistics | 99,441 orders · 91.9% on time |
 | Customer Satisfaction | 98,410 reviews · late orders score 1.73 lower |
@@ -191,7 +194,7 @@ Nothing else in the code changes. Work in this order.
    both themes, click every button, open every image, and read the page against the
    source one more time. Confirm the homepage card (and "See all N projects") look right.
 6. **Update this file**: the project list under "Projects are data-driven", the outcome
-   table, and the "7 projects" wording here, in `README.md` and in `Projects.tsx` copy if
+   table, and the "8 projects" wording here, in `README.md` and in `Projects.tsx` copy if
    any of it counts the projects.
 
 Skeleton (copy an existing entry of the same kind as a model: a Power BI dashboard like
@@ -200,7 +203,7 @@ Skeleton (copy an existing entry of the same kind as a model: a Power BI dashboa
 ```ts
 {
   slug: "my-project",                       // required, matches the images folder
-  category: "bi",                           // required: "bi" | "fabric" | "de" (filter chips)
+  category: "bi",                           // required: "bi" | "fabric" | "de" | "tableau" (filter chips)
   kind: "Power BI",                         // required: small chip on the card image
   cardTitle: "Short card title",            // required
   cardText: "One or two sentences.",        // required

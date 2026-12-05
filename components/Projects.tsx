@@ -22,6 +22,7 @@ const filters: { id: "all" | ProjectCategory; label: string }[] = [
   { id: "bi", label: "Power BI" },
   { id: "fabric", label: "Microsoft Fabric" },
   { id: "de", label: "Data engineering" },
+  { id: "tableau", label: "Tableau" },
 ];
 
 const INITIAL_COUNT = 4;

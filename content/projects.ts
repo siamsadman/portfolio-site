@@ -26,7 +26,7 @@ export type ProjectSection =
       images?: ProjectImage[]; // rendered after the list items
     };
 
-export type ProjectCategory = "bi" | "fabric" | "de";
+export type ProjectCategory = "bi" | "fabric" | "de" | "tableau";
 
 // Write-up template blocks (all optional so a project can adopt them one at a time)
 export type ProjectNumber = { big: string; label: string };
@@ -81,6 +81,7 @@ export const projectOrder: string[] = [
   "opensky-fabric-rti",
   "grid-shift",
   "olist-dbt-databricks",
+  "f1-tableau-dashboard",
   "olist-sales",
   "olist-logistics",
   "olist-customer-satisfaction",
@@ -1232,6 +1233,138 @@ export const projects: Project[] = [
             src: "/projects/olist-dbt-databricks/row-filter.png",
             alt: "Query result showing the row filter attached to dim_customer",
           },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "f1-tableau-dashboard",
+    category: "tableau",
+    kind: "Tableau",
+    cardTitle: "Formula 1 Season & Race",
+    cardText:
+      "Three F1 seasons in Tableau Public: how each title was won, round by round, and any of 70 races lap by lap.",
+    outcome: "70 races · 9 checks matched the source",
+    cardTags: ["Tableau", "LOD expressions", "Table calculations"],
+    title: "Formula 1 Season & Race: a Tableau Public dashboard",
+    eyebrow: "Tableau · Formula 1, 2023 to 2025",
+    pages: ["Season", "Race"],
+    summary:
+      "A two-page Tableau Public dashboard on three Formula 1 seasons (2023 to 2025, 70 races): the championship fight round by round on one page, and any single race lap by lap on the other. Built from raw CSVs with joins, relationships and range joins, LOD expressions, table calculations, all four dashboard action types and my own dark design.",
+    tags: ["Tableau", "LOD expressions", "Table calculations", "Dashboard actions", "Range joins"],
+    palette: "red",
+    repoUrl: "https://github.com/siamsadman/f1-tableau-dashboard",
+    downloadUrl:
+      "https://public.tableau.com/app/profile/siam.sadman/viz/Formula1SeasonRace/Season",
+    downloadLabel: "View on Tableau Public",
+    cardImage: {
+      src: "/projects/f1-tableau-dashboard/card.png",
+      alt: "Formula 1 Season page for 2025 — KPI strip, race winners, championship position by round, podiums and constructors' share of points",
+    },
+    numbers: [
+      { big: "70", label: "Grands Prix across the 2023, 2024 and 2025 seasons" },
+      { big: "20", label: "FIXED LOD expressions, each keyed on year or race id, so one season became three without a rewrite" },
+      { big: "4", label: "dashboard action types, each with a job: highlight, filter, parameter and set" },
+    ],
+    archHeading: "From raw CSVs to two dashboard pages",
+    layers: [
+      {
+        label: "DATA",
+        title: "Two open sources",
+        text: "TracingInsights RaceData (results, lap times, pit stops, standings, qualifying, safety car periods) and tyre stints from the OpenF1 API, saved to CSV for all 70 races.",
+        gateLabel: "Checked",
+        gate: "3,977 tyre stints over 70 races, and every stint matches a driver.",
+      },
+      {
+        label: "MODEL",
+        title: "Three Tableau data sources",
+        text: "**F1 Season** and **F1 Constructors** use relationships. **F1 Race** joins lap times to safety car periods with range joins, because relationships only match on equality, and keeps tyre stints as a relationship so they do not multiply the lap rows.",
+        gateLabel: "Checked",
+        gate: "2025 São Paulo returns 1,249 lap rows after all joins: no duplication from the safety car joins.",
+      },
+      {
+        label: "DASHBOARD",
+        title: "Season and Race pages",
+        text: "A Year parameter switches the Season page between 2023, 2024 and 2025. A parameter action on the race winners strip opens that race on the Race page, which works across all three data sources.",
+        gateLabel: "Checked",
+        gate: "Every KPI matched the source CSVs for each season before publishing.",
+        highlight: true,
+      },
+    ],
+    archNote:
+      "I chose Formula 1 data because its questions work at different grains at once. *Who led the championship after each round* is an ordered question for table calculations. *How fast was this lap against the field on that lap* needs a FIXED LOD at race and lap level. *Which laps were under a safety car* needs a range join, because the safety car data stores lap ranges, not single laps. I am not an F1 expert, which made it a fair test of designing charts that explain themselves.",
+    findingsHeading: "What the checks found",
+    findings: [
+      {
+        big: "9 of 9",
+        title: "KPI checks matched the source data",
+        text: "Rounds per season (22, 24, 24), different winners (3, 7, 4), title margins (290, 63, 2), champion's wins (19, 9, 7), the 2025 final standings and the 2025 constructors' total of 2,640 points all match the CSVs. The other three checks are the São Paulo lap rows, the Chinese GP pit stops and the tyre stints file.",
+      },
+      {
+        big: "41 → 40",
+        title: "One overlap double-counted pit stops",
+        text: "Two safety car periods in the 2024 Chinese GP touch at lap 27, so that lap joined twice. I changed the pit stop KPI from `COUNT` to `COUNTD` of driver and stop, and checked that this is the only overlap in 2023 to 2025.",
+      },
+      {
+        big: "2 points",
+        title: "How close 2025 was",
+        text: "Lando Norris beat Max Verstappen 423 to 421. Norris led rounds 1 to 4, Oscar Piastri rounds 5 to 19, and Norris again from round 20. Verstappen won the most races (8) but not the title.",
+      },
+    ],
+    screensHeading: "The two dashboard pages",
+    screens: {
+      images: [
+        { src: "/projects/f1-tableau-dashboard/season.png", alt: "Season page for 2025 — KPI strip, race winners strip, championship position bump chart, points behind the leader, podiums and wins, constructors' share of points" },
+        { src: "/projects/f1-tableau-dashboard/race.png", alt: "Race page for the 2025 São Paulo GP — KPI strip, position on every lap with a safety car band, tyre strategy, grid-to-finish slopegraph, lap time against the field median" },
+      ],
+      paragraphs: [
+        "**Season.** The championship fight: a race winners strip (click a round to open that race), championship position by round for the top 10, points behind the leader, Grand Prix wins and podiums by driver, and the constructors' share of points.",
+        "**Race.** One race lap by lap: position on every lap for all 20 drivers with pit-stop rings and a shaded safety car band, tyre strategy by stint, a grid-to-finish slopegraph, and one driver's lap times against the field median.",
+      ],
+    },
+    sections: [
+      {
+        type: "list",
+        kicker: "Data quality",
+        heading: "What the raw data needed",
+        items: [
+          "Missing values are written as `\\N`, so Tableau read some numeric columns as text. I changed the types in the data source and used `INT(FLOAT([Deployed]))` in the join calculations.",
+          "A blank `Retreated` lap means the race finished under the safety car. The join calculation `IFNULL(INT(FLOAT([Retreated])), 999)` keeps the range open to the last lap.",
+          "`driver_standings.points` includes sprint points and `results.points` does not. The championship charts use standings; wins and podiums use Grand Prix results only, and the chart says so.",
+          "Standings have no team column, and some drivers changed team mid-season. `Driver Team` is the team in the driver's last raced round, through two FIXED LODs.",
+          "The safety car tables key on text (year plus race name), not race id, so the races side of the join builds the same key.",
+          "Some drivers had no grid position (2025 Qatar). `Grid Filled` falls back to the qualifying position.",
+          "Two drivers retired on lap 1 with no lap times, so their tyre never shows. I left it as is and documented it.",
+        ],
+      },
+      {
+        type: "list",
+        kicker: "Design decisions",
+        heading: "Choices behind the numbers",
+        items: [
+          "**A field median that ignores pit and slow laps.** `Field Median Lap` is a FIXED LOD on year, race and lap over laps that are not pit laps and are within 107% of the race median. Without that filter, in-laps and out-laps drag the median and make everyone look fast after a pit window.",
+          "**Table calculations where order matters.** `Gap to Leader` uses `WINDOW_MAX` across drivers in each round, `Places Gained` uses `LOOKUP` across rounds, and `Share of Points` uses `TOTAL`.",
+          "**A parameter, not a filter, drives the Race page.** A filter action would not reach all three data sources, so a race id parameter and an `Is Selected Race` filter on every sheet do the job.",
+          "**One colour per team on both pages and in every season,** entered once and shared by name across data sources. I lightened AlphaTauri's colour because the original was hard to see on the dark background.",
+        ],
+      },
+      {
+        type: "prose",
+        kicker: "Limits",
+        heading: "What it does not do",
+        paragraphs: [
+          "**The race list is not filtered by year.** The Race dropdown lists all 70 races, because Tableau parameters do not cascade without workarounds. The winners strip gives a per-year way in.",
+          "**The 107% slow-lap cut-off is my choice.** A different threshold would shift the lap-time deltas slightly. **The safety car overlap check covers 2023 to 2025 only**, so adding older seasons means running it again.",
+          "**There is no phone layout.** The dashboard is designed for 1280 × 800, and I removed the automatic phone layout because the KPIs did not fit.",
+        ],
+      },
+      {
+        type: "prose",
+        kicker: "How it was built",
+        heading: "A first Tableau project",
+        paragraphs: [
+          "I work mainly in Power BI and SQL Server. I built this to learn Tableau's own way of doing things, especially LOD expressions, table calculations and dashboard actions, on a dataset I had not used before. I would describe my Tableau level as working knowledge, not expert.",
+          "The design, the layout and the build in Tableau are mine. I used Claude, an AI assistant, for data preparation, calculation ideas and review.",
         ],
       },
     ],

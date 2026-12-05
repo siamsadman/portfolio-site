@@ -1,8 +1,8 @@
 # Siam Sadman — portfolio site
 
 Source for [siamsadman.vercel.app](https://siamsadman.vercel.app): the portfolio of a BI
-developer and reporting analyst in Dhaka, Bangladesh. It leads with seven project
-write-ups (Power BI, Microsoft Fabric, dbt on Databricks), followed by experience, skills
+developer and reporting analyst in Dhaka, Bangladesh. It leads with eight project
+write-ups (Power BI, Microsoft Fabric, dbt on Databricks, Tableau), followed by experience, skills
 and certifications.
 
 Built with Next.js 16 (App Router), TypeScript and Tailwind CSS v4. Hosted on Vercel.
