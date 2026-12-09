@@ -29,6 +29,7 @@ npm run build      # production build
 | `content/experience.ts` | Experience and earlier career |
 | `components/` | Page sections, `ProjectDetail` (the shared project template), `Logo`, `Reveal` (scroll animation) |
 | `public/projects/<slug>/` | Screenshots and diagrams for each project |
+| `scripts/diagrams/` | Python scripts that draw the light and dark data model diagrams (see `CLAUDE.md`) |
 | `app/globals.css` | Light and dark colour tokens, and the CSS animations |
 
 ## Adding a project

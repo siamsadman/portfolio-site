@@ -186,7 +186,7 @@ Nothing else in the code changes. Work in this order.
    openly, the way the existing pages do ("I did not test…", "not verified").
 2. **Images** go in `public/projects/<slug>/`. Use lower-case file names without spaces.
    The card image must be exactly 16:9 (1280×720); it is also the social-share image.
-   Dark and light variants of a diagram use `darkSrc`. Phone screenshots use
+   Dark and light variants of a diagram use `darkSrc`. New diagrams: see "Project diagrams" below. Phone screenshots use
    `portrait: true`. Every image needs a meaningful `alt`.
 3. **Add one entry** to the `projects` array in `content/projects.ts`, using the skeleton
    below. Fields marked *required* must exist; everything else is optional and a block is
@@ -237,6 +237,40 @@ Writing rules for the copy: first person, plain, specific. Bold the lead phrase 
 `**…**`, code with backticks. Findings are things the checks showed, including what
 failed or was not investigated. Keep TOLL internal system names out. If the project
 touches the CV, the hero or skills, ask the owner first.
+
+## Project diagrams (light and dark)
+
+Data model and architecture diagrams are drawn as PNGs, because the site cannot render
+mermaid. Newer diagrams (football and F1, December 2026) are drawn by Python scripts in
+`scripts/diagrams/`, one per project slug, so they can be changed and redrawn.
+
+- **Two files per diagram**, in the project's image folder: `data-model_light.png` as
+  `src` and `data-model_dark.png` as `darkSrc` in the `diagrams` entry (same pattern as the
+  BTS `architecture_light` / `architecture_dark`). The page swaps them with the theme toggle.
+- **Site colours only**, copied from `app/globals.css`: light uses the `:root` tokens
+  (background `#eef2f8`, cards `#ffffff`, border `#c5d0e0`, accent `#0f766e`), dark uses the
+  `.dark` tokens (background `#0b1220`, cards `#101a2e`, border `#2a3a5c`, accent `#5eead4`).
+  Accent is for arrows and the highlighted end cards. If the tokens change, change the `TH`
+  dictionary in each script and redraw.
+- **Size** 1200 × 620, drawn at 2× and scaled down for sharp text. Font: Inter.
+- **Layout**: title and one-line source credit at the top, flow left to right
+  (source → preparation → data model → dashboard pages), one or two lines of notes at the
+  bottom (LODs, actions). Every count in a diagram must come from the data or the repo, like
+  every other number on the site.
+- **Redraw** from the repo root (needs Pillow and the Inter OTF files; set `INTER_DIR` to
+  the folder that holds them, for example the unzipped Inter download):
+
+  ```powershell
+  Set-Location "L:\Python_Env\Portfolio_Website\portfolio-site"
+  $env:INTER_DIR = "C:\path\to\Inter"
+  py scripts\diagrams\football-tableau-dashboard.py site
+  py scripts\diagrams\football-tableau-dashboard.py site-light
+  ```
+
+- **New project**: copy the closest script, rename it to the new slug, change the boxes and
+  text, run it twice (`site`, `site-light`), and add the `diagrams` entry with `src`,
+  `darkSrc` and a meaningful `alt`. Check the page in both themes.
+- `scripts/` holds tooling only; Next.js does not build or serve it.
 
 ## Do NOT build these
 
