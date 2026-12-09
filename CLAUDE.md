@@ -99,7 +99,7 @@ Experience on purpose in the redesign. Do not reorder without being asked.
   one "View projects" button, certification chips, portrait, pipeline animation. The
   availability line is NOT in the hero (see below).
 - **Projects**: filter chips (All / BI / Fabric / DE / Tableau via `category`), four cards
-  visible, then a "See all 8 projects" button. Cards are data-driven.
+  visible, then a "See all 9 projects" button. Cards are data-driven.
 - **Experience**: data-driven from `content/experience.ts`.
 - Navigation is a scroll-to-section menu on one page; each project opens its own detail
   page at `/projects/<slug>`.
@@ -123,11 +123,13 @@ kept together as parts 1 to 3):
 4. `olist-dbt-databricks` — Olist Pipeline (dbt on Databricks)
 5. `f1-tableau-dashboard` — Formula 1 Season & Race (Tableau Public; the first Tableau
    project, own `tableau` category and filter chip)
-6. `olist-sales` — Sales & Revenue Performance (Power BI, Olist part 1 of 3)
-7. `olist-logistics` — Logistics & Delivery Performance (part 2 of 3)
-8. `olist-customer-satisfaction` — Customer Experience & Satisfaction (part 3 of 3)
+6. `football-tableau-dashboard` — Euro & Copa América 2024: Match & Player Lab (Tableau
+   Public, StatsBomb open data; the second Tableau project, kept next to F1)
+7. `olist-sales` — Sales & Revenue Performance (Power BI, Olist part 1 of 3)
+8. `olist-logistics` — Logistics & Delivery Performance (part 2 of 3)
+9. `olist-customer-satisfaction` — Customer Experience & Satisfaction (part 3 of 3)
 
-All eight pages use the **shared project template**. Project fields: card fields (`kind`,
+All nine pages use the **shared project template**. Project fields: card fields (`kind`,
 `cardTitle`, `cardText`, `outcome`, `cardTags`, `category`, card image 1280×720 which is
 also the social-share image) and page fields (`eyebrow`, `numbers`, `archHeading`,
 `layers`, `archNote`, `diagrams`, `findingsHeading` / `findingsNote` / `findings`,
@@ -151,6 +153,7 @@ shape on every card (scale figure · result):
 | Grid Shift | 285,700 rows · 22 DAX measures |
 | dbt | 25 models · 57 tests passing |
 | F1 (Tableau) | 70 races · 9 checks matched the source |
+| Football (Tableau) | 83 matches · 187 goals matched the scorelines |
 | Sales | 98K orders · 7 data problems fixed |
 | Logistics | 99,441 orders · 91.9% on time |
 | Customer Satisfaction | 98,410 reviews · late orders score 1.73 lower |

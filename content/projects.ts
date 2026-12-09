@@ -82,6 +82,7 @@ export const projectOrder: string[] = [
   "grid-shift",
   "olist-dbt-databricks",
   "f1-tableau-dashboard",
+  "football-tableau-dashboard",
   "olist-sales",
   "olist-logistics",
   "olist-customer-satisfaction",
@@ -1365,6 +1366,140 @@ export const projects: Project[] = [
         paragraphs: [
           "I work mainly in Power BI and SQL Server. I built this to learn Tableau's own way of doing things, especially LOD expressions, table calculations and dashboard actions, on a dataset I had not used before. I would describe my Tableau level as working knowledge, not expert.",
           "The design, the layout and the build in Tableau are mine. I used Claude, an AI assistant, for data preparation, calculation ideas and review.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "football-tableau-dashboard",
+    category: "tableau",
+    kind: "Tableau",
+    cardTitle: "Euro & Copa América 2024: Match & Player Lab",
+    cardText:
+      "Two summer 2024 tournaments in Tableau Public: any of 83 matches shot by shot, and any player against peers in the same position.",
+    outcome: "83 matches · 187 goals matched the scorelines",
+    cardTags: ["Tableau", "LOD expressions", "Table calculations"],
+    title: "Euro & Copa América 2024: a Tableau Public dashboard",
+    eyebrow: "Tableau · Football, summer 2024",
+    pages: ["Match Lab", "Player Lab"],
+    summary:
+      "A two-page Tableau Public dashboard on StatsBomb open event data for Euro 2024 and Copa América 2024 (83 matches): one match shot by shot on a pitch, and one player against peers in the same position. Built from raw JSON flattened with Python, with relationships, FIXED and INCLUDE LOD expressions, table calculations, hexagonal binning, highlight and parameter actions, and my own chalk tactics-board design.",
+    tags: ["Tableau", "LOD expressions", "Table calculations", "Dashboard actions", "Python"],
+    palette: "amber",
+    repoUrl: "https://github.com/siamsadman/football-tableau-dashboard",
+    downloadUrl: "https://public.tableau.com/app/profile/siam.sadman/viz/Football-2024/MATCH",
+    downloadLabel: "View on Tableau Public",
+    cardImage: {
+      src: "/projects/football-tableau-dashboard/card.png",
+      alt: "Match Lab page for Germany 5-1 Scotland — stat strip, shot map on a pitch, head-to-head bars and xG race",
+    },
+    numbers: [
+      { big: "83", label: "matches across Euro 2024 (51) and Copa América 2024 (32)" },
+      { big: "12", label: "percentile metrics per player, each a RANK_PERCENTILE against players in the same position group with at least 270 minutes" },
+      { big: "0.66 MB", label: "packaged workbook with all the data inside, against about 16 MB for my F1 dashboard" },
+    ],
+    archHeading: "From raw JSON to two dashboard pages",
+    layers: [
+      {
+        label: "DATA",
+        title: "StatsBomb open data, flattened with Python",
+        text: "Match, lineup and event JSON for both tournaments (about 3,500 events per match), flattened by a standard-library Python script into six CSVs: matches, lineups, shots, goals, player match stats and team momentum in 5-minute bins.",
+        gateLabel: "Checked",
+        gate: "187 goals, 11 of them own goals, add up to every final scoreline.",
+      },
+      {
+        label: "MODEL",
+        title: "One data source, relationships",
+        text: "**Matches** relate one-to-many to shots, goals, team momentum and player match stats on match id; player match stats relate one-to-one to lineups on match and player id. A data source filter removes penalty shootout shots.",
+        gateLabel: "Checked",
+        gate: "Total xG is 194.6 after removing 63 shootout shots from 7 shootouts.",
+      },
+      {
+        label: "DASHBOARD",
+        title: "Match Lab and Player Lab",
+        text: "A match picker drives Match Lab only, because Player Lab needs every match. Clicking a dot on the finishing scatter sets the player parameter for the whole Player Lab page, peer group included.",
+        gateLabel: "Checked",
+        gate: "Three matches and two players checked against the CSVs before publishing.",
+        highlight: true,
+      },
+    ],
+    archNote:
+      "I chose football event data because every shot has pitch coordinates and the questions sit at different grains. *How did the xG build up during the match* is an ordered question for table calculations. *How does this forward compare with other forwards* needs each player's position group and minutes worked out once, whichever match is in view, which is a FIXED LOD. *What was his average xG per match* needs a match-level sum inside a player-level average, which is an INCLUDE LOD.",
+    findingsHeading: "What the checks found",
+    findings: [
+      {
+        big: "187 of 187",
+        title: "Goals matched every scoreline",
+        text: "A shots-only count got scorelines wrong, because own goals are not shots by the scoring team. The goals table includes the 11 own goals, credited to the team that benefits, and the total matches all 83 final scores.",
+      },
+      {
+        big: "63 shots",
+        title: "Shootout shots removed",
+        text: "StatsBomb records penalty shootout kicks as shots with xG. Seven shootouts added 63 of them, so the script flags `is_shootout` and a data source filter drops them, leaving 2,067 shots and 194.6 xG.",
+      },
+      {
+        big: "+3.4",
+        title: "Spain beat their xG and won the Euro",
+        text: "Spain scored 14 goals from their own shots against 10.6 xG. France (2 from 8.2) and Portugal (3 from 9.2) fell furthest short. Cristiano Ronaldo had 2.19 non-penalty xG and no goal.",
+      },
+    ],
+    screensHeading: "The two dashboard pages",
+    screens: {
+      images: [
+        { src: "/projects/football-tableau-dashboard/match.png", alt: "Match Lab page for Germany 5-1 Scotland — stat strip, shot map with circle size by xG, momentum per 5 minutes, head-to-head share bars, xG race and the 8 best chances" },
+        { src: "/projects/football-tableau-dashboard/player.png", alt: "Player Lab page for Harry Kane — player strip, percentile pizza against forwards, hexagon shot zones on a half pitch, finishing scatter, cumulative goals vs xG and match log" },
+      ],
+      paragraphs: [
+        "**Match Lab.** One match at a time: a scoreline and stat strip against each team's tournament average, a shot map on the pitch (circle size is xG, filled is a goal), momentum bars per 5 minutes, head-to-head share bars, the xG race with goal markers, and the 8 best chances. Hovering a chance highlights its shot on the map.",
+        "**Player Lab.** One player against positional peers: a percentile pizza of 12 metrics grouped as attacking, possession and defending, hexagonal shot zones on a half pitch, a finishing scatter of non-penalty goals against xG for every peer (click a dot to switch player), cumulative goals against xG, and a match log.",
+      ],
+    },
+    sections: [
+      {
+        type: "list",
+        kicker: "Data quality",
+        heading: "What the raw data needed",
+        items: [
+          "StatsBomb data is nested JSON, which Tableau cannot use directly. The Python script writes six flat CSVs at the grains the charts need.",
+          "Every event is recorded with the team in possession attacking left to right, so both teams' shots land on the same end. `Plot X` and `Chart Y` flip the away team so the two sides attack opposite goals on one pitch.",
+          "Stoppage time would create extra short 5-minute bins, so the script folds it into the last bin of each half (`40-45+`, `85-90+`).",
+          "Minutes played are not a field. They are derived from lineup and substitution times on the event clock, so they are decimals (Harry Kane: 610.9).",
+          "Players appear in different positions in different matches. `Primary Group` is the position group with the most minutes, through FIXED LODs.",
+          "A player with no shots or no passes returned a null percentage and broke the pizza polygon, fixed with `IF SUM(...) = 0 THEN 0`.",
+          "The open data has no aerial duel or possession fields, so the pizza uses ball recoveries instead of aerials.",
+        ],
+      },
+      {
+        type: "list",
+        kicker: "Design decisions",
+        heading: "Choices behind the numbers",
+        items: [
+          "**Percentiles against peers, not everyone.** A forward's pass completion means little next to centre-backs'. Peers share the selected player's position group and have at least 270 minutes; a `Keep Row` table calculation filter shows the selected player without changing the ranks.",
+          "**INCLUDE and FIXED LODs for context.** `Avg xG per Match` is `AVG({INCLUDE [match_id] : SUM([xg])})`; `Team xG per Match` is a FIXED LOD on team, so each single-match number sits next to that team's tournament average.",
+          "**Table calculations where order matters.** `RUNNING_SUM` for the xG race and cumulative form, `RANK_UNIQUE` for the best chances, `RANK_PERCENTILE` for the 12 percentiles.",
+          "**Cumulative form instead of a 5-match rolling average.** No player has more than 7 matches in the data, so a 5-match window would be mostly empty.",
+          "**A native pizza chart and hexagon shot zones.** The pizza is drawn as polygons from a helper scaffold table, not an extension; shot zones use `HEXBINX` and `HEXBINY` over a half-pitch background image.",
+          "**Two colours, one meaning.** Amber is the home side or the selected player, cyan the away side, on both pages, and every colour, size and shape has a key on the dashboard. No player photos or club crests.",
+        ],
+      },
+      {
+        type: "prose",
+        kicker: "Limits",
+        heading: "What it does not do",
+        paragraphs: [
+          "**Percentiles depend on my choices.** The 270-minute cut-off, the position groups and the 0.30 xG \"big chance\" threshold are mine; different ones would move the numbers. Tableau's `RANK_PERCENTILE` also runs one or two points below a simple share-at-or-below count.",
+          "**Two tournaments only.** Players have between 1 and 7 matches, so form lines are short and small samples swing the percentiles.",
+          "**There is no phone layout.** Both pages are designed for 1280 × 900.",
+          "**Unofficial.** Data from StatsBomb open data, credited with their logo on the dashboard; not affiliated with StatsBomb, UEFA or CONMEBOL.",
+        ],
+      },
+      {
+        type: "prose",
+        kicker: "How it was built",
+        heading: "A second Tableau project",
+        paragraphs: [
+          "I work mainly in Power BI and SQL Server. This is my second Tableau project, after the Formula 1 dashboard, built to practise LOD expressions, table calculations and dashboard actions on event data with x/y coordinates, which I had not used before. I would describe my Tableau level as working knowledge, not expert.",
+          "The design, the layout and the build in Tableau are mine. I used Claude, an AI assistant, for the Python data preparation, calculation ideas and review.",
         ],
       },
     ],

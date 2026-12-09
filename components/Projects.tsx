@@ -41,7 +41,7 @@ export default function Projects() {
         <SectionHeading
           kicker="Projects"
           title="Dashboards, pipelines and what they proved"
-          intro="Selected builds across Power BI, Microsoft Fabric and dbt on Databricks. Each has a write-up that says what failed, not just what shipped."
+          intro="Selected builds across Power BI, Microsoft Fabric, dbt on Databricks and Tableau. Each has a write-up that says what failed, not just what shipped."
         />
 
         <div className="mb-8 flex flex-wrap gap-2.5" role="group" aria-label="Filter projects">
