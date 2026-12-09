@@ -5,7 +5,7 @@ import SectionHeading from "@/components/SectionHeading";
 const skillRows = [
   {
     label: "BI and analytics",
-    text: "Power BI Desktop and Service · DAX · Power Query · Advanced time intelligence · USERELATIONSHIP and role-playing dimensions · Excel · Dashboard UX and visual design",
+    text: "Power BI Desktop and Service · DAX · Power Query · Advanced time intelligence · USERELATIONSHIP and role-playing dimensions · Excel · Dashboard UX and visual design · Tableau (working knowledge)",
   },
   {
     label: "Microsoft Fabric",

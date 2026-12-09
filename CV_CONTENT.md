@@ -136,7 +136,7 @@ achievements for this role.
 Group as the CVs group them. **No percentage bars, no proficiency ratings, no numbers.**
 
 **BI and Analytics** — Power BI Desktop, Power BI Service, DAX, Power Query, Microsoft
-Fabric, advanced time intelligence, USERELATIONSHIP and role-playing dimensions, Excel
+Fabric, advanced time intelligence, USERELATIONSHIP and role-playing dimensions, Excel, Tableau (working knowledge)
 
 **Databricks and dbt** — dbt: models, tests, seeds, hooks and docs, Databricks Asset Bundles
 and serverless jobs, Lakeflow pipelines with Auto Loader and expectations (Free Edition),
