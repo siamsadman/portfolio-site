@@ -260,7 +260,17 @@ not only its README; keep it that way when redrawing.
   `.dark` tokens (background `#0b1220`, cards `#101a2e`, border `#2a3a5c`, accent `#5eead4`).
   Accent is for arrows and the highlighted end cards. If the tokens change, change the `TH`
   dictionary in each script and redraw.
-- **Size** laid out on a 1200-wide canvas (height to fit), saved at 2× (2400 px wide) so text stays sharp full width and in the zoom view. Diagrams stack one per row, full width. Font: Inter.
+- **Size and resolution (keep these for every new diagram)**: lay out on a 1200-wide
+  canvas (height to fit the content, 380 to 680 so far), draw at `S = 2` and **save at 2×
+  without scaling down**, so every PNG is **2400 px wide**. `_lib.py` `save()` already does
+  this; never add a `resize(...)` back. Keep the font sizes in `_lib.py` (title 20, body
+  12 to 14.5, labels 10.5 on the 1200 canvas): they are what stays readable on the page.
+  Files come out around 85 to 215 KB each.
+- **Placement**: diagrams render one per row at full content width (the `diagrams` grid in
+  `components/ProjectDetail.tsx` is a single column; do not bring back `sm:grid-cols-2`).
+  Tap to enlarge opens the 2400 px file. Check a new page at phone width too.
+- **Cache**: when a redraw keeps the same file name, the browser may show the old image;
+  hard refresh (Ctrl+Shift+R) before judging it. Font: Inter.
 - **Layout**: title and one-line source credit at the top, flow left to right
   (source → preparation → data model → dashboard pages), one or two lines of notes at the
   bottom (LODs, actions). Every count in a diagram must come from the data or the repo, like
@@ -277,8 +287,9 @@ not only its README; keep it that way when redrawing.
 
   Scripts that use `_lib.py` draw both themes in one run: `py scripts\diagrams\olist-sales.py`.
 
-- **New project**: copy the closest script, rename it to the new slug, change the boxes and
-  text, run it twice (`site`, `site-light`), and add the `diagrams` entry with `src`,
+- **New project**: copy the closest script that uses `_lib.py` (for example
+  `olist-sales.py`, not the standalone football or F1 scripts), rename it to the new slug,
+  change the boxes and text, run it once (it writes both themes at 2400 px), and add the `diagrams` entry with `src`,
   `darkSrc` and a meaningful `alt`. Check the page in both themes.
 - `scripts/` holds tooling only; Next.js does not build or serve it.
 
