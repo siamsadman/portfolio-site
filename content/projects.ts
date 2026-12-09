@@ -151,6 +151,11 @@ export const projects: Project[] = [
       "I chose the Olist dataset over a simpler single-table one on purpose: it mirrors real business complexity, with related tables at different grains, inconsistent category naming, missing translations and orphaned records. The model covers about 98k orders from September 2016 to October 2018; the headline figures above are the Executive Overview for January to August 2018. The aim was the full analyst workflow: clean messy data, model it correctly, justify the business logic and communicate the result.",
     diagrams: [
       {
+        src: "/projects/olist-sales/data-model_light.png",
+        darkSrc: "/projects/olist-sales/data-model_dark.png",
+        alt: "Data model drawing — fact_order_items and fact_payments joined through dim_order, with date, customer, product and seller dimensions; the pipeline from Olist CSVs through pandas and SQL Server to Power BI",
+      },
+      {
         src: "/projects/olist-sales/data-model.png",
         alt: "Sales & Revenue Performance data model — two fact tables related through dim_order, with date, customer, seller and product dimensions",
       },
@@ -288,6 +293,11 @@ export const projects: Project[] = [
     archNote:
       "The dataset is the same as Part 1, but the question is different. Part 1 asked how the business is performing; this report asks how well it keeps its promises to customers. I built `fact_deliveries` as a separate table and cleaned a copy of the staging orders, so nothing the published sales dashboard depends on could change. The one shared table that does grow is `dim_date`, which gains 26 dates for estimated delivery and leaves every existing row alone.",
     diagrams: [
+      {
+        src: "/projects/olist-logistics/data-model_light.png",
+        darkSrc: "/projects/olist-logistics/data-model_dark.png",
+        alt: "Data model drawing — fact_deliveries at order grain, bridge tables to sellers and products filtering both ways, dim_customer, and dim_date with five date roles of which one is active",
+      },
       {
         src: "/projects/olist-logistics/data-model.png",
         alt: "Logistics & Delivery Performance data model — fact_deliveries with five date roles, two bridge tables, and the date, customer, seller and product dimensions",
@@ -431,6 +441,11 @@ export const projects: Project[] = [
     archNote:
       "Same dataset as Parts 1 and 2, third business angle. Part 1 asked how the business is performing and Part 2 asked how well it keeps its promises. This one asks what actually makes customers unhappy, and whether the data can prove it. The strongest answer draws on Part 2: a late delivery is not just a missed estimate, it costs 1.73 review points. The four shared dimensions are read but never written, and `dim_date` already covered the full range, so unlike Part 2 it needed no extension.",
     diagrams: [
+      {
+        src: "/projects/olist-customer-satisfaction/data-model_light.png",
+        darkSrc: "/projects/olist-customer-satisfaction/data-model_dark.png",
+        alt: "Data model drawing — fact_reviews with three bridges to orders, products and sellers, dim_date with four date roles, and the disconnected category-by-delay table",
+      },
       {
         src: "/projects/olist-customer-satisfaction/data-model.png",
         alt: "Customer Experience & Satisfaction data model — fact_reviews with bridges to orders, sellers and products, a disconnected category-delay table, and shared dimensions",
@@ -579,12 +594,12 @@ export const projects: Project[] = [
       {
         src: "/projects/bts-fabric-pipeline/architecture_light.png",
         darkSrc: "/projects/bts-fabric-pipeline/architecture_dark.png",
-        alt: "Medallion lakehouse architecture — landing, bronze, silver, gold and the Direct Lake semantic model",
+        alt: "Medallion lakehouse architecture — TranStats files and carrier lookups into landing, bronze, silver and gold with a validation gate at each step, load_watermark written by silver, then the Direct Lake model and report",
       },
       {
         src: "/projects/bts-fabric-pipeline/orchestration_light.png",
         darkSrc: "/projects/bts-fabric-pipeline/orchestration_dark.png",
-        alt: "Pipeline orchestration — single-period and backfill Data Factory pipelines",
+        alt: "Pipeline orchestration — a sequential ForEach backfill invoking the single-period pipeline, whose four notebooks run on success in one shared Spark session",
       },
     ],
     findingsHeading: "What validation found",
@@ -661,7 +676,7 @@ export const projects: Project[] = [
         intro:
           "The model reads the seven gold tables only. Bronze, silver and the watermark are deliberately excluded: a semantic model is the presentation layer, and staging tables in it are working notes shipped to the customer.",
         items: [
-          "**Eleven measures on a dedicated `_measures` table.** Its single dummy column is hidden, so the measures sort to the top of the field list instead of hiding inside a fact table.",
+          "**Thirteen measures on a dedicated `_measures` table.** Its single dummy column is hidden, so the measures sort to the top of the field list instead of hiding inside a fact table.",
           "**`dim_airport` role-plays.** Two relationships to `fact_flight`: active on `origin_airport_id`, inactive on `dest_airport_id`. `Arriving Flights` exposes the destination side with `USERELATIONSHIP`, so one dimension answers both \"flights from LAX\" and \"flights to LAX\".",
           "**`Completed Flights` is the measure that matters.** It excludes cancelled and diverted flights and is the correct denominator for punctuality, because a cancelled flight has no arrival time and must not dilute a delay average. `Flights` is the denominator for reliability. Conflating the two is the subtle version of the grain mistake.",
           "**Delay averages use the `_minutes` variants, which floor at zero.** Using `arr_delay` would let early arrivals offset late ones and give a much lower, misleading figure.",
@@ -789,6 +804,13 @@ export const projects: Project[] = [
     ],
     archNote:
       "Built in one session on 25 Oct 2026 on a Fabric trial. A script feeds the Eventstream because OpenSky requires OAuth2 client credentials and the Eventstream HTTP source (preview) is documented without OAuth support; I did not test the HTTP source. Data: OpenSky Network, used under their API terms, for a non-commercial portfolio project. All times are UTC.",
+    diagrams: [
+      {
+        src: "/projects/opensky-fabric-rti/architecture_light.png",
+        darkSrc: "/projects/opensky-fabric-rti/architecture_dark.png",
+        alt: "Architecture — OpenSky API polled by a Python producer into an Eventstream and Eventhouse, the aircraft_clean() KQL function, and a Real-Time Dashboard, an Activator rule and a Power BI snapshot report",
+      },
+    ],
     findingsHeading: "What the data and the checks showed",
     findings: [
       {
@@ -957,7 +979,8 @@ export const projects: Project[] = [
       "The semantic model is edited as TMDL through Fabric Git integration (the fabric branch). Summary sources such as Clean, Fossil and Total are never summed with individual fuels. Built end to end on a Fabric trial in October 2026. Data: Ember, Electricity Data (CC BY 4.0).",
     diagrams: [
       {
-        src: "/projects/grid-shift/architecture.png",
+        src: "/projects/grid-shift/architecture_light.png",
+        darkSrc: "/projects/grid-shift/architecture_dark.png",
         alt: "Architecture — Ember CSVs through Dataflow Gen2 into a Fabric Warehouse, a star schema and Direct Lake semantic model, then the Fabric App",
       },
     ],
@@ -1097,6 +1120,11 @@ export const projects: Project[] = [
     archNote:
       "I built this to learn dbt and Databricks by doing, using the pipelines behind my three Olist dashboards as the exercise. I am a BI developer coming from the Microsoft stack, not a dbt expert, and I used AI (Claude) as a guide throughout. I ran every step myself, and every mart is reconciled against the original projects, with the differences documented rather than forced to match.",
     diagrams: [
+      {
+        src: "/projects/olist-dbt-databricks/pipeline_light.png",
+        darkSrc: "/projects/olist-dbt-databricks/pipeline_dark.png",
+        alt: "Pipeline drawing — Olist CSVs into raw tables, dbt staging, intermediate and 15 marts feeding an AI/BI dashboard, an Asset Bundle job running dbt build, and the Lakeflow add-on with Auto Loader and expectations",
+      },
       {
         src: "/projects/olist-dbt-databricks/lineage-graph.png",
         alt: "dbt lineage for fact_deliveries — five raw sources and a seed, through staging views and an intermediate view, into the mart",

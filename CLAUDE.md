@@ -241,8 +241,16 @@ touches the CV, the hero or skills, ask the owner first.
 ## Project diagrams (light and dark)
 
 Data model and architecture diagrams are drawn as PNGs, because the site cannot render
-mermaid. Newer diagrams (football and F1, December 2026) are drawn by Python scripts in
-`scripts/diagrams/`, one per project slug, so they can be changed and redrawn.
+mermaid. Since December 2026 **every project page has at least one drawn diagram**, made by
+a Python script in `scripts/diagrams/`, one per project slug, so it can be changed and
+redrawn. Most scripts share `_lib.py` (themes, cards, connectors, `render()` writes both
+files); the three Olist scripts also share `_olist_common.py` (the top pipeline strip). The
+football and F1 scripts predate `_lib.py` and are standalone.
+
+Real tool screenshots are kept **after** the drawing, as evidence: the Power BI model views
+on the three Olist pages and the dbt lineage graph. Every box and count in a drawing was
+checked against the project's own files (Fabric item definitions, SQL, dbt manifest, CSVs),
+not only its README; keep it that way when redrawing.
 
 - **Two files per diagram**, in the project's image folder: `data-model_light.png` as
   `src` and `data-model_dark.png` as `darkSrc` in the `diagrams` entry (same pattern as the
@@ -266,6 +274,8 @@ mermaid. Newer diagrams (football and F1, December 2026) are drawn by Python scr
   py scripts\diagrams\football-tableau-dashboard.py site
   py scripts\diagrams\football-tableau-dashboard.py site-light
   ```
+
+  Scripts that use `_lib.py` draw both themes in one run: `py scripts\diagrams\olist-sales.py`.
 
 - **New project**: copy the closest script, rename it to the new slug, change the boxes and
   text, run it twice (`site`, `site-light`), and add the `diagrams` entry with `src`,
