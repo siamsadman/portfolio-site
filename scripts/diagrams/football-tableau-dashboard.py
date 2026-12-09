@@ -77,4 +77,4 @@ card(980,140,184,150,'MATCH page',['shot map, momentum','xG race, head to head',
 card(980,330,184,150,'PLAYER page',['percentile pizza','hex shot zones, finishing','form, match log','p.Player parameter'],hl=True)
 d.text(P(46,566),'LODs: FIXED for team averages and position groups, INCLUDE for per-match player averages. Table calcs: RUNNING_SUM, RANK_UNIQUE, RANK_PERCENTILE.',font=fB,fill=B)
 d.text(P(46,586),'Actions: hover highlight on MATCH, parameter action on the finishing scatter, navigation buttons between pages.',font=fB,fill=B)
-im=im.resize((W,H),Image.LANCZOS); im.save(OUT)
+im.save(OUT, optimize=True)  # saved at 2x (2400 px wide)

@@ -260,7 +260,7 @@ not only its README; keep it that way when redrawing.
   `.dark` tokens (background `#0b1220`, cards `#101a2e`, border `#2a3a5c`, accent `#5eead4`).
   Accent is for arrows and the highlighted end cards. If the tokens change, change the `TH`
   dictionary in each script and redraw.
-- **Size** 1200 × 620, drawn at 2× and scaled down for sharp text. Font: Inter.
+- **Size** laid out on a 1200-wide canvas (height to fit), saved at 2× (2400 px wide) so text stays sharp full width and in the zoom view. Diagrams stack one per row, full width. Font: Inter.
 - **Layout**: title and one-line source credit at the top, flow left to right
   (source → preparation → data model → dashboard pages), one or two lines of notes at the
   bottom (LODs, actions). Every count in a diagram must come from the data or the repo, like

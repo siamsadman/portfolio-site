@@ -348,11 +348,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
               </p>
             )}
             {project.diagrams && project.diagrams.length > 0 && (
-              <div
-                className={`mt-8 grid grid-cols-1 items-start gap-6 ${
-                  project.diagrams.length > 1 ? "sm:grid-cols-2" : ""
-                }`}
-              >
+              <div className="mt-8 grid grid-cols-1 items-start gap-8">
                 {project.diagrams.map((image) => (
                   <ZoomFigure key={image.src} image={image} />
                 ))}

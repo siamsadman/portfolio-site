@@ -10,7 +10,7 @@ THEMES = {
     "light": dict(BG="#eef2f8", CARD="#ffffff", BORDER="#c5d0e0", T="#0b1220", B="#33425c", D="#556580", A="#0f766e", LN="#7e90ad"),
 }
 FONT_DIR = os.environ.get("INTER_DIR", "/usr/share/fonts/opentype/inter/")
-S = 2  # drawn at 2x, scaled down for sharp text
+S = 2  # drawn and saved at 2x (2400 px wide) so text stays sharp when enlarged
 
 
 class Diagram:
@@ -74,7 +74,7 @@ class Diagram:
 
     def save(self, path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        self.im.resize((self.W, self.H), Image.LANCZOS).save(path)
+        self.im.save(path, optimize=True)
 
 
 def render(slug, name, build, W=1200, H=620, root="."):
