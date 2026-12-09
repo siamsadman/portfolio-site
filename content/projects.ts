@@ -1425,6 +1425,13 @@ export const projects: Project[] = [
     ],
     archNote:
       "I chose football event data because every shot has pitch coordinates and the questions sit at different grains. *How did the xG build up during the match* is an ordered question for table calculations. *How does this forward compare with other forwards* needs each player's position group and minutes worked out once, whichever match is in view, which is a FIXED LOD. *What was his average xG per match* needs a match-level sum inside a player-level average, which is an INCLUDE LOD.",
+    diagrams: [
+      {
+        src: "/projects/football-tableau-dashboard/data-model_light.png",
+        darkSrc: "/projects/football-tableau-dashboard/data-model_dark.png",
+        alt: "Data model — StatsBomb JSON flattened by a Python script into CSVs; a Tableau data source where matches relate one-to-many to shots, goals, team momentum and player match stats, player match stats relate one-to-one to lineups and to a pizza scaffold by a 1 = 1 calculation; feeding the MATCH and PLAYER pages",
+      },
+    ],
     findingsHeading: "What the checks found",
     findings: [
       {
