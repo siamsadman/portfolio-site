@@ -1294,6 +1294,13 @@ export const projects: Project[] = [
     ],
     archNote:
       "I chose Formula 1 data because its questions work at different grains at once. *Who led the championship after each round* is an ordered question for table calculations. *How fast was this lap against the field on that lap* needs a FIXED LOD at race and lap level. *Which laps were under a safety car* needs a range join, because the safety car data stores lap ranges, not single laps. I am not an F1 expert, which made it a fair test of designing charts that explain themselves.",
+    diagrams: [
+      {
+        src: "/projects/f1-tableau-dashboard/data-model_light.png",
+        darkSrc: "/projects/f1-tableau-dashboard/data-model_dark.png",
+        alt: "Data model — TracingInsights RaceData CSVs feed three Tableau data sources (F1 Season and F1 Constructors with relationships, F1 Race with physical and range joins), OpenF1 tyre stints relate to F1 Race, and the sources feed the Season and Race pages linked by a parameter action",
+      },
+    ],
     findingsHeading: "What the checks found",
     findings: [
       {
