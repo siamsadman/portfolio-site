@@ -43,6 +43,14 @@ No Three.js, no 3D. Not a requirement and not wanted.
   `elevated`, `line`, `border`, `foreground`, `heading`, `secondary`, `muted`, `dot`,
   `accent`, `on-accent`. Use these names, never hard-coded hex, so both themes work.
   Accent is teal (`#0f766e` light, `#5eead4` dark).
+- **Hero portrait** (December 2026): one cut-out, `public/portrait-dark.webp`, serves both
+  themes; there is no separate light version any more (do not bring one back). The card
+  behind it is a radial gradient from two CSS-only tokens, `--portrait-from` /
+  `--portrait-to`: a soft cool ash in light (`#e4e9f1` → `#d5dce7`, chosen because a white
+  card made the cut-out edges look off) and the old `elevated` → `card` navy in dark.
+  The link-preview image is `public/og-image-v3.jpg` (set in `app/layout.tsx`); bump the
+  file name when it changes so LinkedIn and WhatsApp fetch the new one. `og-image-v2.jpg`
+  is kept only for previews cached before the switch.
 - **Section kicker** — every section starts with `SectionHeading` (`kicker`, `title`,
   optional `intro`): a small mono uppercase label above the heading. Not numbered any more.
 - **Primary button** is the accent-filled rounded rectangle used by the Hero

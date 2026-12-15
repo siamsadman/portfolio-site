@@ -23,6 +23,9 @@ html {
   --dot: #7e90ad;
   --accent: #0f766e;
   --on-accent: #ffffff;
+  /* Hero portrait card: soft ash so the photo cut-out sits on a studio-like grey */
+  --portrait-from: #e4e9f1;
+  --portrait-to: #d5dce7;
 }
 
 /* Dark theme tokens */
@@ -41,6 +44,8 @@ html {
   --dot: #5b7197;
   --accent: #5eead4;
   --on-accent: #06231f;
+  --portrait-from: #16233d;
+  --portrait-to: #101a2e;
 }
 
 @theme inline {

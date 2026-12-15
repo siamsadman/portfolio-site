@@ -57,23 +57,15 @@ export default function Hero() {
         {/* Right: portrait, stat, pipeline */}
         <div className="flex min-w-[280px] flex-[0_1_420px] flex-col items-center gap-12">
           <div className="relative flex w-full justify-center">
-            <div className="relative h-[380px] w-[min(320px,100%)] overflow-hidden rounded-[28px] border border-border bg-[radial-gradient(ellipse_at_50%_28%,var(--elevated)_0%,var(--card)_75%)]">
+            <div className="relative h-[380px] w-[min(320px,100%)] overflow-hidden rounded-[28px] border border-border bg-[radial-gradient(ellipse_at_50%_28%,var(--portrait-from)_0%,var(--portrait-to)_75%)]">
+              {/* One portrait for both themes; the card colour comes from --portrait-from/--portrait-to */}
               <Image
-                src="/portrait-light.webp"
+                src="/portrait-dark.webp"
                 alt="Portrait of Siam Sadman"
                 width={500}
                 height={603}
                 priority
-                className={`${portraitClass} dark:hidden`}
-              />
-              <Image
-                src="/portrait-dark.webp"
-                alt=""
-                aria-hidden="true"
-                width={500}
-                height={603}
-                priority
-                className={`${portraitClass} hidden dark:block`}
+                className={portraitClass}
               />
             </div>
             <div className="absolute -bottom-6 left-3 rounded-xl border border-border border-l-4 border-l-accent bg-card px-5 py-3.5">

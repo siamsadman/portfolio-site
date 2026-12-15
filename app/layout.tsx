@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     siteName: "Siam Sadman",
     images: [
       {
-        url: "/og-image-v2.jpg",
+        url: "/og-image-v3.jpg",
         width: 1200,
         height: 630,
         alt: siteTitle,
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: shortDescription,
-    images: ["/og-image-v2.jpg"],
+    images: ["/og-image-v3.jpg"],
   },
 };
 
