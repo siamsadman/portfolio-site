@@ -10,7 +10,19 @@ THEMES = {
     "light": dict(BG="#eef2f8", CARD="#ffffff", BORDER="#c5d0e0", T="#0b1220", B="#33425c", D="#556580", A="#0f766e", LN="#7e90ad"),
 }
 FONT_DIR = os.environ.get("INTER_DIR", "/usr/share/fonts/opentype/inter/")
+# Windows fallback: the Inter variable font installed in Windows, used when the OTF files are not found
+VARIABLE_FONT = os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts", "Inter-VariableFont_slnt,wght.ttf")
 S = 2  # drawn and saved at 2x (2400 px wide) so text stays sharp when enlarged
+
+
+def inter(weight, size):
+    """Inter at a weight name (Regular, Medium, SemiBold) and a size on the 1200-wide canvas."""
+    static = os.path.join(FONT_DIR, f"Inter-{weight}.otf")
+    if os.path.exists(static):
+        return ImageFont.truetype(static, int(size * S))
+    font = ImageFont.truetype(VARIABLE_FONT, int(size * S))
+    font.set_variation_by_name(weight)
+    return font
 
 
 class Diagram:
@@ -18,10 +30,9 @@ class Diagram:
         self.c = THEMES[theme]; self.W, self.H = W, H
         self.im = Image.new("RGB", (W * S, H * S), self.c["BG"])
         self.d = ImageDraw.Draw(self.im)
-        f = lambda n, s: ImageFont.truetype(os.path.join(FONT_DIR, n), int(s * S))
-        self.fT = f("Inter-SemiBold.otf", 20); self.fS = f("Inter-Regular.otf", 12.5)
-        self.fH = f("Inter-SemiBold.otf", 14.5); self.fB = f("Inter-Regular.otf", 12)
-        self.fL = f("Inter-Medium.otf", 10.5)
+        self.fT = inter("SemiBold", 20); self.fS = inter("Regular", 12.5)
+        self.fH = inter("SemiBold", 14.5); self.fB = inter("Regular", 12)
+        self.fL = inter("Medium", 10.5)
 
     def P(self, *v): return [x * S for x in v]
 

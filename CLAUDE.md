@@ -99,7 +99,7 @@ Experience on purpose in the redesign. Do not reorder without being asked.
   one "View projects" button, certification chips, portrait, pipeline animation. The
   availability line is NOT in the hero (see below).
 - **Projects**: filter chips (All / BI / Fabric / DE / Tableau via `category`), four cards
-  visible, then a "See all 9 projects" button. Cards are data-driven.
+  visible, then a "See all 10 projects" button. Cards are data-driven.
 - **Experience**: data-driven from `content/experience.ts`.
 - Navigation is a scroll-to-section menu on one page; each project opens its own detail
   page at `/projects/<slug>`.
@@ -120,16 +120,18 @@ kept together as parts 1 to 3):
 1. `bts-fabric-pipeline` — BTS Airline On-Time Performance (Fabric lakehouse)
 2. `opensky-fabric-rti` — Live Aircraft Data (Fabric Real-Time Intelligence)
 3. `grid-shift` — Grid Shift (Fabric App). Slug differs from the repo `ember-fabric-app`.
-4. `olist-dbt-databricks` — Olist Pipeline (dbt on Databricks)
-5. `f1-tableau-dashboard` — Formula 1 Season & Race (Tableau Public; the first Tableau
+4. `powerbi-report-kit` — Report Kit for Power BI (open-source tool for building reports with
+   an AI assistant; product-style page, see below)
+5. `olist-dbt-databricks` — Olist Pipeline (dbt on Databricks)
+6. `f1-tableau-dashboard` — Formula 1 Season & Race (Tableau Public; the first Tableau
    project, own `tableau` category and filter chip)
-6. `football-tableau-dashboard` — Euro & Copa América 2024: Match & Player Lab (Tableau
+7. `football-tableau-dashboard` — Euro & Copa América 2024: Match & Player Lab (Tableau
    Public, StatsBomb open data; the second Tableau project, kept next to F1)
-7. `olist-sales` — Sales & Revenue Performance (Power BI, Olist part 1 of 3)
-8. `olist-logistics` — Logistics & Delivery Performance (part 2 of 3)
-9. `olist-customer-satisfaction` — Customer Experience & Satisfaction (part 3 of 3)
+8. `olist-sales` — Sales & Revenue Performance (Power BI, Olist part 1 of 3)
+9. `olist-logistics` — Logistics & Delivery Performance (part 2 of 3)
+10. `olist-customer-satisfaction` — Customer Experience & Satisfaction (part 3 of 3)
 
-All nine pages use the **shared project template**. Project fields: card fields (`kind`,
+All ten pages use the **shared project template**. Project fields: card fields (`kind`,
 `cardTitle`, `cardText`, `outcome`, `cardTags`, `category`, card image 1280×720 which is
 also the social-share image) and page fields (`eyebrow`, `numbers`, `archHeading`,
 `layers`, `archNote`, `diagrams`, `findingsHeading` / `findingsNote` / `findings`,
@@ -138,7 +140,17 @@ also the social-share image) and page fields (`eyebrow`, `numbers`, `archHeading
 Screenshots) → key numbers → architecture layers → diagrams → findings → sections →
 screens → prev/next.
 
-Rendering notes: `renderInline` formats `**bold**`, `` `code` `` and `*italic*` in body
+**Optional blocks for a tool rather than a dashboard** (only `powerbi-report-kit` uses them;
+leave them out on a normal project): `heroImage` (large picture under the header),
+`beforeLayers` (sections between the key numbers and the architecture), `beforeFindings`
+(sections between the diagrams and the findings), the section type `steps` (numbered
+steps, each with an optional full-width `image` or a `code` text with a copy button), and the
+section type `parts` (cards with a visible lead and a body behind "Show more", via
+`components/Disclosure.tsx`; the body holds text, `code` that scrolls sideways on a phone, a
+`table` or an `image`; each part has an `id` so text can link to it).
+
+Rendering notes: `renderInline` formats `**bold**`, `` `code` ``, `*italic*` and same-page
+links `[text](#id)` in body
 text, `archNote` and finding text, but **not** in `finding.title`. `CollapsibleList`
 collapses at 4 items (only when there is more than one extra). Screenshots open in a
 native `<dialog>` lightbox (`ZoomFigure`).
@@ -151,6 +163,7 @@ shape on every card (scale figure · result):
 | BTS | 41.8M records · 71-period backfill, no failures |
 | OpenSky | 54,587 events · 46,004 unique after cleaning |
 | Grid Shift | 285,700 rows · 22 DAX measures |
+| Report Kit | 160 guides · 900 numbers checked per test report |
 | dbt | 25 models · 57 tests passing |
 | F1 (Tableau) | 70 races · 9 checks matched the source |
 | Football (Tableau) | 83 matches · 187 goals matched the scorelines |
@@ -162,12 +175,19 @@ Every number on every page was checked against the repo, the live page and, for 
 Olist dashboards, the open `.pbix` model through the Power BI Modeling MCP. Re-check
 before changing one; never round up or inflate.
 
-**Project 7 (dbt on Databricks) — framing, settled.** A learning project on Databricks
+**The dbt on Databricks project — framing, settled.** A learning project on Databricks
 Free Edition rebuilding the pipelines behind the three Olist dashboards. The page says
 openly that the owner is new to dbt and Databricks and used AI (Claude) as a guide, and
 states its limits (row filter tested with a simulated non-member only, Lakeflow stream
 simulated, dashboard export untested on re-import). Do not add or reword dbt or Databricks
 skills, or touch the CV, without the owner's explicit say-so.
+
+**Report Kit — framing.** Made by the owner with AI, and the page says so: he led the project,
+made the design decisions and tested it as the user; Claude wrote most of the files, guides
+and scripts. All test data is made up. Never claim that it works with other AI assistants,
+that it works offline, or that it has users, time savings or a link with Microsoft, and do
+not use the Power BI logo. The guide, function and problem counts come from the kit's README
+and change with its version (0.9 here).
 
 **Positioning — settled, do not drift.** The hero, site title, bio and OG description
 describe Power BI and reporting on purpose. The owner targets analyst and BI roles first,
@@ -197,7 +217,7 @@ Nothing else in the code changes. Work in this order.
    both themes, click every button, open every image, and read the page against the
    source one more time. Confirm the homepage card (and "See all N projects") look right.
 6. **Update this file**: the project list under "Projects are data-driven", the outcome
-   table, and the "8 projects" wording here, in `README.md` and in `Projects.tsx` copy if
+   table, and the "10 projects" wording here, in `README.md` and in `Projects.tsx` copy if
    any of it counts the projects.
 
 Skeleton (copy an existing entry of the same kind as a model: a Power BI dashboard like
@@ -275,17 +295,27 @@ not only its README; keep it that way when redrawing.
   (source → preparation → data model → dashboard pages), one or two lines of notes at the
   bottom (LODs, actions). Every count in a diagram must come from the data or the repo, like
   every other number on the site.
-- **Redraw** from the repo root (needs Pillow and the Inter OTF files; set `INTER_DIR` to
-  the folder that holds them, for example the unzipped Inter download):
+- **Redraw** from the repo root with the project's own Python, in `.venv` (ignored by git,
+  holds Pillow only). Set it up once on a new computer:
 
   ```powershell
   Set-Location "L:\Python_Env\Portfolio_Website\portfolio-site"
-  $env:INTER_DIR = "C:\path\to\Inter"
-  py scripts\diagrams\football-tableau-dashboard.py site
-  py scripts\diagrams\football-tableau-dashboard.py site-light
+  py -m venv .venv
+  .venv\Scripts\python.exe -m pip install pillow
   ```
 
-  Scripts that use `_lib.py` draw both themes in one run: `py scripts\diagrams\olist-sales.py`.
+  Scripts that use `_lib.py` draw both themes in one run, with the Inter font installed in
+  Windows (`C:\Windows\Fonts\Inter-VariableFont_slnt,wght.ttf`), so nothing else is needed:
+
+  ```powershell
+  .venv\Scripts\python.exe scripts\diagrams\powerbi-report-kit.py
+  ```
+
+  The standalone football and F1 scripts still need the separate Inter OTF files: set
+  `INTER_DIR` to the folder that holds them, and run them with `site` and then `site-light`.
+  If `INTER_DIR` is set, `_lib.py` uses those files too.
+- The Report Kit page's title and card pictures (`hero-dark.png`, `card-dark.png`) are made
+  by hand, not by its script.
 
 - **New project**: copy the closest script that uses `_lib.py` (for example
   `olist-sales.py`, not the standalone football or F1 scripts), rename it to the new slug,

@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import PageContainer from "@/components/PageContainer";
 import CollapsibleList from "@/components/CollapsibleList";
+import CopyButton from "@/components/CopyButton";
+import Disclosure from "@/components/Disclosure";
 import SectionHeading from "@/components/SectionHeading";
 import ZoomFigure from "@/components/ZoomFigure";
 import { ArrowUpRightIcon, BookIcon, GithubIcon } from "@/components/Icons";
@@ -10,20 +12,32 @@ import {
   projects,
   type Project,
   type ProjectImage,
+  type ProjectPartBlock,
   type ProjectSection,
 } from "@/content/projects";
 
 function hasContent(section: ProjectSection): boolean {
   if (section.type === "prose") return section.paragraphs.length > 0;
   if (section.type === "list") return section.items.length > 0;
+  if (section.type === "steps") return section.steps.length > 0;
+  if (section.type === "parts") return section.parts.length > 0;
   return section.images.length > 0;
 }
 
-// Minimal inline formatting for content strings: **bold** lead-ins and
-// `code` spans for table/field names, as used verbatim in project READMEs.
+// Minimal inline formatting for content strings: **bold** lead-ins,
+// `code` spans for table/field names, *italic*, and [links](#anchor)
+// to another place on the same page.
 function renderInline(text: string): React.ReactNode[] {
-  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(#[\w-]+\)|\*[^*]+\*)/g);
   return parts.map((part, index) => {
+    const link = part.match(/^\[([^\]]+)\]\((#[\w-]+)\)$/);
+    if (link) {
+      return (
+        <a key={index} href={link[2]} className="font-medium text-accent underline underline-offset-2 hover:opacity-80">
+          {link[1]}
+        </a>
+      );
+    }
     if (part.length > 4 && part.startsWith("**") && part.endsWith("**")) {
       return <strong key={index}>{renderInline(part.slice(2, -2))}</strong>;
     }
@@ -79,6 +93,97 @@ function SectionBlock({ section }: { section: ProjectSection }) {
     );
   }
 
+  if (section.type === "steps") {
+    return (
+      <div className={blockClass}>
+        <SectionHeading kicker={kicker} title={section.heading} />
+        {section.intro && (
+          <div className="mb-8">
+            <Paragraphs items={section.intro.split("\n\n")} />
+          </div>
+        )}
+        <ol className="flex flex-col gap-10">
+          {section.steps.map((step, i) => (
+            <li key={step.title}>
+              <div className="flex max-w-3xl items-start gap-4">
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent font-mono text-sm font-medium text-accent"
+                >
+                  {i + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="mb-1.5 pt-1 text-xl leading-tight font-bold text-heading">
+                    {step.title}
+                  </h3>
+                  <p className="text-base leading-relaxed text-secondary">
+                    {renderInline(step.text)}
+                  </p>
+                  {step.code && (
+                    <div className="mt-4 flex flex-col gap-3 rounded-xl border border-line bg-code p-4">
+                      <pre className="font-mono text-sm leading-relaxed whitespace-pre-wrap text-foreground">
+                        {step.code}
+                      </pre>
+                      <div className="flex justify-end">
+                        <CopyButton text={step.code} srLabel="Copy the prompt" />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+              {step.image && (
+                <div className="mt-5">
+                  <ZoomFigure image={step.image} />
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
+
+  if (section.type === "parts") {
+    return (
+      <div className={blockClass}>
+        <SectionHeading kicker={kicker} title={section.heading} />
+        {section.intro && (
+          <div className="mb-8">
+            <Paragraphs items={section.intro.split("\n\n")} />
+          </div>
+        )}
+        <div className="flex flex-col gap-4">
+          {section.parts.map((part) => (
+            <div
+              key={part.id}
+              id={part.id}
+              className="scroll-mt-24 rounded-2xl border border-line bg-card p-6"
+            >
+              {part.label && (
+                <p className="mb-2 font-mono text-xs tracking-[0.12em] text-muted uppercase">
+                  {part.label}
+                </p>
+              )}
+              <h3 className="mb-1.5 text-xl leading-tight font-bold text-heading">
+                {part.title}
+              </h3>
+              <p className="max-w-3xl text-base leading-relaxed text-secondary">
+                {renderInline(part.lead)}
+              </p>
+              <Disclosure>
+                <div className="flex flex-col gap-5">
+                  {part.body.map((block, i) => (
+                    <PartBlock key={i} block={block} />
+                  ))}
+                </div>
+              </Disclosure>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   if (section.type === "prose") {
     return (
       <div className={blockClass}>
@@ -114,6 +219,68 @@ function SectionBlock({ section }: { section: ProjectSection }) {
       )}
     </div>
   );
+}
+
+function PartBlock({ block }: { block: ProjectPartBlock }) {
+  if ("text" in block) {
+    return (
+      <p className="max-w-3xl text-base leading-relaxed text-secondary">
+        {renderInline(block.text)}
+      </p>
+    );
+  }
+  if ("code" in block) {
+    // Scrolls sideways on narrow screens; focusable so it can be scrolled with the keyboard
+    return (
+      <pre
+        tabIndex={0}
+        aria-label={block.label}
+        className="overflow-x-auto rounded-xl border border-line bg-code p-4 font-mono text-[13px] leading-relaxed whitespace-pre text-foreground"
+      >
+        <code>{block.code}</code>
+      </pre>
+    );
+  }
+  if ("table" in block) {
+    return (
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Table, scrolls sideways on small screens"
+        className="overflow-x-auto rounded-xl border border-line"
+      >
+        <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+          <thead className="bg-elevated">
+            <tr>
+              {block.table.head.map((h) => (
+                <th key={h} scope="col" className="px-4 py-3 font-semibold text-heading">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.table.rows.map((row) => (
+              <tr key={row[0]} className="border-t border-line align-top">
+                {row.map((cell, i) =>
+                  i === 0 ? (
+                    <th key={i} scope="row" className="px-4 py-3 font-medium text-heading">
+                      {renderInline(cell)}
+                    </th>
+                  ) : (
+                    <td key={i} className="px-4 py-3 text-secondary">
+                      {renderInline(cell)}
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+  return <ZoomFigure image={block.image} />;
 }
 
 function ScreenGrid({ images }: { images: ProjectImage[] }) {
@@ -269,6 +436,13 @@ export default function ProjectDetail({ project }: { project: Project }) {
           )}
         </header>
 
+        {/* Large picture, only for projects that set one */}
+        {project.heroImage && (
+          <div className="py-6">
+            <ZoomFigure image={project.heroImage} />
+          </div>
+        )}
+
         {/* Key numbers */}
         {project.numbers && (
           <div className="grid grid-cols-1 gap-4 py-6 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
@@ -285,6 +459,10 @@ export default function ProjectDetail({ project }: { project: Project }) {
             ))}
           </div>
         )}
+
+        {(project.beforeLayers ?? []).filter(hasContent).map((section) => (
+          <SectionBlock key={section.heading} section={section} />
+        ))}
 
         {/* Architecture: layer cards with animated connectors */}
         {project.layers && (
@@ -356,6 +534,10 @@ export default function ProjectDetail({ project }: { project: Project }) {
             )}
           </div>
         )}
+
+        {(project.beforeFindings ?? []).filter(hasContent).map((section) => (
+          <SectionBlock key={section.heading} section={section} />
+        ))}
 
         {/* Findings */}
         {project.findings && (

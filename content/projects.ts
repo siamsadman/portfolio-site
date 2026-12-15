@@ -24,7 +24,44 @@ export type ProjectSection =
       intro?: string;
       items: string[];
       images?: ProjectImage[]; // rendered after the list items
+    }
+  | {
+      type: "steps"; // numbered steps, each with an optional full-width image or text to copy
+      kicker?: string;
+      heading: string;
+      intro?: string;
+      steps: ProjectStep[];
+    }
+  | {
+      type: "parts"; // titled parts, each with a visible lead and a body behind "Show more"
+      kicker?: string;
+      heading: string;
+      intro?: string;
+      parts: ProjectPart[];
     };
+
+export type ProjectPart = {
+  id: string; // anchor, so other text can link to the part with [text](#id)
+  label?: string; // small mono label above the title, e.g. "Part A"
+  title: string;
+  lead: string;
+  body: ProjectPartBlock[];
+};
+
+// One piece of a part's body. Code is shown as written, in the mono font,
+// and scrolls sideways on a phone instead of wrapping.
+export type ProjectPartBlock =
+  | { text: string }
+  | { code: string; label: string } // label names the code for screen readers
+  | { table: { head: string[]; rows: string[][] } }
+  | { image: ProjectImage };
+
+export type ProjectStep = {
+  title: string;
+  text: string;
+  image?: ProjectImage;
+  code?: string;
+};
 
 export type ProjectCategory = "bi" | "fabric" | "de" | "tableau";
 
@@ -62,11 +99,14 @@ export type Project = {
   downloadLabel?: string; // defaults to "Download"
   cardImage: ProjectImage;
   eyebrow?: string; // mono label above the title on the write-up page
+  heroImage?: ProjectImage; // large picture under the header, for tools rather than dashboards
   numbers?: ProjectNumber[]; // key-number cards
+  beforeLayers?: ProjectSection[]; // optional blocks between the key numbers and the architecture
   archHeading?: string;
   layers?: ProjectLayer[]; // Bronze / Silver / Gold cards
   archNote?: string; // paragraph under the layer cards
   diagrams?: ProjectImage[]; // full architecture and orchestration diagrams
+  beforeFindings?: ProjectSection[]; // optional blocks between the diagrams and the findings
   findingsHeading?: string;
   findingsNote?: string; // muted line under the finding cards
   findings?: ProjectFinding[];
@@ -80,6 +120,7 @@ export const projectOrder: string[] = [
   "bts-fabric-pipeline",
   "opensky-fabric-rti",
   "grid-shift",
+  "powerbi-report-kit",
   "olist-dbt-databricks",
   "f1-tableau-dashboard",
   "football-tableau-dashboard",
@@ -89,6 +130,286 @@ export const projectOrder: string[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    slug: "powerbi-report-kit",
+    category: "bi",
+    kind: "AI-assisted Power BI",
+    cardTitle: "Report Kit for Power BI",
+    cardText:
+      "An open-source kit that takes an AI assistant from an idea to a finished Power BI report: questions first, layouts and designs to choose from, then numbers checked against the source.",
+    outcome: "160 guides · 900 numbers checked per test report",
+    cardTags: ["Power BI", "DAX", "Claude Code"],
+    title: "Report Kit for Power BI: from an idea to a checked report",
+    eyebrow: "Power BI · Open-source tool · Version 0.9",
+    summary:
+      "Tell an AI assistant what you want to know and get a finished Power BI report. The kit is a folder the AI reads: it makes the AI ask questions first, show layouts and designs to choose from, build the report as Power BI project files, and check the numbers against the source.",
+    tags: ["Power BI", "PBIP", "DAX", "TMDL", "Deneb", "PowerShell", "Claude Code"],
+    palette: "red",
+    repoUrl: "https://github.com/siamsadman/powerbi-report-kit",
+    cardImage: {
+      src: "/projects/powerbi-report-kit/card-dark.png",
+      alt: "One of the kit's sample dashboards, as an outline and as the finished Power BI page. The data is made up",
+    },
+    heroImage: {
+      src: "/projects/powerbi-report-kit/hero-dark.png",
+      alt: "One of the kit's sample dashboards, as an outline and as the finished Power BI page. The data is made up",
+    },
+    numbers: [
+      { big: "900", label: "numbers in each of two test reports compared with a separate calculation from the source files: no differences" },
+      { big: "8 → 0", label: "mistakes found in the first test report; none of those eight came back in the second, a one-page report built with the improved kit" },
+      { big: "160", label: "guides for the AI to look things up in, covering 480 DAX and 710 Power Query functions and 58 visual types" },
+    ],
+    beforeLayers: [
+      {
+        type: "prose",
+        kicker: "Why I made it",
+        heading: "A personal tool that grew",
+        paragraphs: [
+          "This started as a personal tool. The idea wasn't unique: use AI to build a full Power BI report, quickly. Then the scope grew, and each new shortcoming sent me back to research a fix. At some point it had become a cool tool, so I thought, why not publish it?",
+          "I led the project, made the design decisions and tested it as the user. Claude wrote most of the files, guides and scripts. It was built on 13 and 14 December 2026, and it's free under the MIT licence.",
+        ],
+      },
+    ],
+    archHeading: "From a question to a checked report",
+    layers: [
+      {
+        label: "PLAN",
+        title: "Questions, then a plan",
+        text: "The AI asks who reads the report and what they decide with it, checks the data for mistakes, and asks for your own formulas and rules. Every answer goes into a plan file.",
+        gateLabel: "Rule",
+        gate: "Nothing is built before you agree to the plan.",
+      },
+      {
+        label: "DESIGN",
+        title: "Outlines first, looks second",
+        text: "It lists 20 to 40 charts and numbers the data can really show, draws 3 or 4 outlines of the page, and then 3 or 4 designs of the one you choose.",
+        gateLabel: "Rule",
+        gate: "Designs use only that list, so they can't promise something the data doesn't have.",
+      },
+      {
+        label: "BUILD AND CHECK",
+        title: "Files, pictures, numbers",
+        text: "It writes the model and the pages as text files (PBIP), looks at pictures of the pages in Power BI Desktop, and compares the main totals with the source.",
+        gateLabel: "Rule",
+        gate: "Every page is reviewed twice: first as an analyst, then as a designer.",
+        highlight: true,
+      },
+    ],
+    archNote:
+      "An AI can already write Power BI files. Left alone, it guesses names, starts building before it knows what the reader needs, and makes every report look alike. The kit gives it a fixed process, a knowledge base, working samples to learn from and small scripts that check its work. It isn't a template: each report is designed for its own subject. Inside the kit: 160 guides, 5 sample reports that open in Power BI Desktop (one uses only built-in charts), 12 small PowerShell scripts and the list of known problems.",
+    diagrams: [
+      {
+        src: "/projects/powerbi-report-kit/how-it-works_light.png",
+        darkSrc: "/projects/powerbi-report-kit/how-it-works_dark.png",
+        alt: "How the kit works: your question and data go through plan, design, build and check to a finished report. You decide between the steps, and mistakes found in the check become new rules in the kit",
+      },
+    ],
+    beforeFindings: [
+      {
+        type: "list",
+        kicker: "Design decisions",
+        heading: "Choices behind the kit",
+        items: [
+          "**Outlines before looks.** What's on the page and where is decided first. No full design is made for a layout nobody wants, and good looks can't hide a weak layout.",
+          "**No house style.** The first rules said one main colour and built-in charts first. The reports were correct but dull. I changed the goal: each report gets a look from its own subject.",
+          "**The knowledge is in the folder.** The AI looks up exact names instead of guessing them or searching the web each time. I kept the guides at full length, because quality mattered more than saving AI costs.",
+          "**The user's rules win.** A formula is used exactly as given. If the AI thinks it's wrong, it says so and asks.",
+          "**Plain text files.** Reports are saved as Power BI project files (PBIP), so every change can be read and undone.",
+          "**Every page answers a question.** It has a title and a subtitle with the question and the period, and it's reviewed twice: first as an analyst, then as a designer.",
+        ],
+        images: [
+          {
+            src: "/projects/powerbi-report-kit/shelter-three-designs.png",
+            alt: "No house style: one outline for an animal shelter, drawn in three different looks",
+          },
+        ],
+      },
+      {
+        type: "steps",
+        kicker: "See it work",
+        heading: "One page, from outline to report",
+        intro:
+          "To test the kit I played the owner of five clinics with too many missed visits, and gave the AI 54,882 made-up appointments. This is how the first page was chosen.",
+        steps: [
+          {
+            title: "Pick an outline",
+            text: "The AI first listed 31 charts and numbers the data could show, with real values. Then it drew outlines: boxes with names, no colours. None of the first four was right for me, so I asked for new ones and chose E, \"Clinic by week, one big grid\".",
+            image: {
+              src: "/projects/powerbi-report-kit/four-wireframes.png",
+              alt: "The second set of four outlines. I chose E, top left",
+            },
+          },
+          {
+            title: "Pick a design",
+            text: "Next came seven designs of that same outline, in two rounds. I chose \"Target line\", bottom right: every week is a bar above or below the 18% target. The drawings still say \"no show\", words I had asked it not to use. The finished report doesn't.",
+            image: {
+              src: "/projects/powerbi-report-kit/four-designs.png",
+              alt: "The first four designs of outline E: clear cards, night board, appointment book and target line",
+            },
+          },
+          {
+            title: "Get the built page",
+            text: "The report in Power BI Desktop follows the design closely. A few figures moved slightly. For example, visits above target is 67 instead of 68, because the exact value is 67.48 and the drawing had rounded it up.",
+            image: {
+              src: "/projects/powerbi-report-kit/missed-visits-1-clinics.png",
+              alt: "The finished Clinics page: each clinic week by week against the 18% target, reminders by month, and who needs help",
+            },
+          },
+        ],
+      },
+    ],
+    findingsHeading: "Does it get the numbers right?",
+    findingsNote:
+      "All data is made up, with mistakes put in on purpose. The AI that built the reports didn't have the prepared answers.",
+    findings: [
+      {
+        big: "1,085 rows",
+        title: "It found the bad data and asked first",
+        text: "1,031 exact copies, 14 test entries with waits of 500 minutes or more, and 40 visits at a clinic that isn't on the list. It suggested what to do with each and waited for my answer.",
+      },
+      {
+        big: "19.62%",
+        title: "It kept my formula, even where it looked odd",
+        text: "I gave it my own missed-visits formula and one result I knew: 19.6% for the 2025 financial year. The report gave 19.62%. It also found a detail in my formula and asked before changing anything (see [A DAX detail it caught](#dax-detail)).",
+      },
+      {
+        big: "80% → 5%",
+        title: "The report found the planted problem",
+        text: "In the made-up data, one clinic almost stops sending reminders in September. The report put that clinic first and said what to do: restart the reminders.",
+      },
+      {
+        big: "15%",
+        title: "It warned me about a bad idea",
+        text: "I asked on purpose for bars that start at 15%. It explained that this makes differences look bigger than they are, and suggested dots instead.",
+      },
+    ],
+    sections: [
+      {
+        type: "parts",
+        kicker: "Under the hood",
+        heading: "How it works technically",
+        intro: "Four parts, for readers who want the details.",
+        parts: [
+          {
+            id: "text-files",
+            label: "Part A",
+            title: "Reports as text files",
+            lead: "The AI doesn't click around in Power BI. It writes the report's files.",
+            body: [
+              { text: "A Power BI project (PBIP) is a folder of text files instead of one .pbix file. The data model is written in TMDL, the pages and visuals in JSON (PBIR). The AI edits these files directly and Power BI Desktop opens the result. I chose this on purpose, over tools that control Power BI Desktop: every change is plain text, so it can be read, compared and undone, and the checks below can read the files without opening Power BI. This is the first test report:" },
+              { code: "Missed visits.pbip\nMissed visits.Report/\n  definition/pages/        clinics, causes, clinic (26 visuals)\nMissed visits.SemanticModel/\n  definition/tables/       Appointments, Calendar, Clinic, Period, Specialty (.tmdl)", label: "The files of the first test report" },
+            ],
+          },
+          {
+            id: "dax-detail",
+            label: "Part B",
+            title: "A DAX detail it caught",
+            lead: "My formula counted 215 visits as missed that maybe weren't.",
+            body: [
+              { text: "I gave the AI my own formula: no-shows plus cancellations with less than 24 hours' notice, divided by all visits except the cancellations made in time. It used it exactly, in TMDL:" },
+              { code: "/// The user's own formula. Do not change it\nmeasure 'Missed Rate' =\n    DIVIDE(\n        CALCULATE(COUNTROWS(Appointments), Appointments[Status] = \"No show\")\n            + CALCULATE(COUNTROWS(Appointments), Appointments[Status] = \"Cancelled\", Appointments[NoticeHours] < 24),\n        COUNTROWS(Appointments)\n            - CALCULATE(COUNTROWS(Appointments), Appointments[Status] = \"Cancelled\", Appointments[NoticeHours] >= 24)\n    )", label: "The Missed Rate measure in TMDL" },
+              { text: "Then it noticed that 215 cancellations have no notice time at all. In DAX a blank compared with a number counts as 0, so blank < 24 is true: those 215 count as late. The result, 19.62% for the 2025 financial year, matched the number I knew. Without them it would be 19.2%. The AI didn't change my formula. It wrote the difference into the plan and told me, so the choice stayed mine." },
+            ],
+          },
+          {
+            id: "the-checks",
+            label: "Part C",
+            title: "The checks",
+            lead: "Each check catches something the others miss.",
+            body: [
+              {
+                table: {
+                  head: ["Check", "What it looks at", "What it can't see"],
+                  rows: [
+                    ["`powerbi-report-author validate` (Microsoft's tool)", "Whether the report files are valid", "Anything about the data or the look"],
+                    ["`check-model.ps1`", "Reads the model with Power BI Desktop's own library, without opening Desktop. Checks that every field on the pages exists in the model", "Whether a number is right"],
+                    ["`check-layout.ps1`", "Measures every page from its files: overlaps, edges, gaps, sizes, titles", "What the page really looks like with data"],
+                    ["`page-pictures.ps1`", "Saves a picture of every page from Power BI Desktop, for the AI to look at", "Filter choices it didn't picture"],
+                    ["`find-words.ps1`", "Words the user ruled out, such as \"no-show\", in any spelling", "Wrong meaning in allowed words"],
+                    ["Number comparison", "DAX queries on the open report against a separate Python calculation from the source files: 150 choices of period, clinic and specialty, 6 numbers each", "Mistakes in how a right number is shown"],
+                    ["Test with new data", "A copy with new weeks, a sixth clinic and another target", "Nothing in the real data"],
+                  ],
+                },
+              },
+              { text: "The first report passed the number comparison: 900 of 900 right. It still had eight mistakes on the pages, all with a filter changed: a text cut off at the bottom, a bar cut short so 62.5% looked small, 0% shown as an empty cell, red for a number that had improved, a word I had ruled out. Two checks were added after this test: find-words.ps1 and a picture with the longest text. The second report, built after these changes, had none of the eight." },
+            ],
+          },
+          {
+            id: "new-data",
+            label: "Part D",
+            title: "Charts that follow new data",
+            lead: "The numbers followed new data. Two charts didn't, and said nothing.",
+            body: [
+              { text: "The main charts are Deneb visuals: a chart written in Vega, inside Power BI. The data in them is live, but anything typed into the chart isn't. I asked whether the charts were really dynamic, so we tried a copy with a sixth clinic and a different target. All numbers followed, but the sixth clinic was missing from charts in both reports, without any message: the chart had room for five rows. The 18% target was also typed into five charts. Now the target comes from a measure, and the row height is worked out from the number of clinics:" },
+              { code: "{\"type\": \"joinaggregate\", \"ops\": [\"distinct\"], \"fields\": [\"Clinic\"], \"as\": [\"count\"]},\n{\"type\": \"formula\", \"as\": \"row\", \"expr\": \"min(42, 210 / datum.count)\"},\n{\"type\": \"formula\", \"as\": \"top\", \"expr\": \"34 + (datum.place - 1) * datum.row\"}", label: "Vega steps that set the row height from the number of clinics" },
+              { text: "210 pixels for all rows, at most 42 for one. With five clinics each row is 42 pixels, with six it's 35. The kit now asks for this test with new data on every report." },
+              { image: { src: "/projects/powerbi-report-kit/sixth-clinic-after-fix.png", alt: "The test with new data, after the fix: the sixth clinic, Lakeside, appears by itself, and the charts follow a target of 21.5%" } },
+            ],
+          },
+        ],
+      },
+      {
+        type: "list",
+        kicker: "Honest limits",
+        heading: "What went wrong, and what it can't do yet",
+        items: [
+          "**The samples became a menu.** In an early test the AI showed me the kit's sample dashboards to choose from, because one of the rules told it to. Now the samples are only for the AI to learn from, and the user sees designs made from their own data.",
+          "**Up 115% on last year.** With no year chosen, the sample reports compared two years of sales with one. I fixed it in all the samples.",
+          "**Right numbers, wrong page.** The first test report matched on all 900 numbers and still had eight mistakes on its pages (see [The checks](#the-checks)).",
+          "**A new clinic didn't appear.** A sixth clinic was missing from the charts until the fix in [Charts that follow new data](#new-data), and after it only the main totals were compared again, not all 900.",
+          "**It changed my formula before asking.** As a test, I asked for something that went against my own rule. It made the change first and asked afterwards, because two rules in the kit contradicted each other. Now it has to ask first.",
+          "**Not tested yet.** Other AI assistants, starting from only an idea, improving a report made by someone else, and publishing to the Power BI service. I used Claude Code on Windows 11 with Power BI Desktop 2.160.",
+          "**I was the only test user.** The AI still makes mistakes, and the review step doesn't catch them all. Check the important numbers before you share a report.",
+        ],
+      },
+      {
+        type: "list",
+        kicker: "Lessons",
+        heading: "What I learned",
+        items: [
+          "**An AI follows bad rules faithfully.** Most of the big mistakes came from a rule I had agreed to, not from the AI ignoring one. Fixing the rule fixed the next report.",
+          "**\"Looks right\" needs three checks:** the numbers against the source, a picture of every filter choice, and the same report with new data. Each one found mistakes the others missed.",
+          "**Writing down mistakes pays off.** The kit has a list of 45 known problems with causes and fixes, and the AI reads it before building. Each mistake from a test becomes a new row or a new rule.",
+          "**Choosing is easier than describing.** I couldn't have described the page I wanted, but I recognised it among the outlines.",
+          "I used this project to learn how far an AI assistant can be trusted with Power BI work, and what has to be in place before it can.",
+        ],
+      },
+      {
+        type: "steps",
+        kicker: "Try it",
+        heading: "Start with a sample, then your own data",
+        intro:
+          "You need Windows and Power BI Desktop, which is free. To build your own report you also need an AI assistant that can work with files on your computer.",
+        steps: [
+          {
+            title: "Open a sample",
+            text: "No AI needed. On GitHub choose **Code > Download ZIP** and unzip it to a short path such as `C:\\ReportKit`. In the unzipped folder, open `kit/design-system/orchard/Orchard.pbip` and click **Refresh**. The data is inside.",
+          },
+          {
+            title: "Add your files",
+            text: "Put your Excel or CSV files in a new folder called `Data`, next to `CLAUDE.md`. Most AI assistants send what they read to their own servers, so check the privacy rules before you use personal or work data.",
+          },
+          {
+            title: "Ask for a report",
+            text: "Open that same folder in your AI assistant and paste this:",
+            code: "Read CLAUDE.md in this folder and follow it. I want to start a new Power BI report.\nAsk me your questions first, and don't build anything until I agree the plan.",
+          },
+        ],
+      },
+    ],
+    screensHeading: "More reports from the tests",
+    screens: {
+      images: [
+        { src: "/projects/powerbi-report-kit/missed-visits-2-causes.png", alt: "Missed visits, Causes: reminders, how far ahead it was booked, time of day and specialty" },
+        { src: "/projects/powerbi-report-kit/missed-visits-3-one-clinic.png", alt: "Missed visits, One clinic: four numbers, the rate by month, specialties and what to do this week" },
+        { src: "/projects/powerbi-report-kit/waiting-times.png", alt: "Waiting times: the second report, built with the improved kit" },
+        { src: "/projects/powerbi-report-kit/shelter.jpg", alt: "An animal shelter: another subject, another look. In this test the AI also played the user" },
+      ],
+      paragraphs: [
+        "This is an independent project, not made or endorsed by Microsoft.",
+      ],
+    },
+  },
   {
     slug: "olist-sales",
     category: "bi",
